@@ -59,6 +59,7 @@ export default defineConfig({
             { label: '희귀·특별 손님 전체표', slug: 'customers/rare' },
             { label: '요리 태그별 손님', slug: 'tags/food' },
             { label: '술 태그별 손님', slug: 'tags/drink' },
+            { label: '지역별 상인', link: '/merchants/' },
           ],
         },
         {
