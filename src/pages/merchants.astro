@@ -3,6 +3,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import DrinkTile from '../components/DrinkTile.astro';
 import AdSlot from '../components/AdSlot.astro';
+import MerchantMap from '../components/MerchantMap.astro';
 import merchants from '../data/merchants.json';
 import { allDrinks, ingIcon, ingEn } from '../lib/match';
 import { regions } from '../lib/regions';
@@ -22,8 +23,9 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
   headings={groups.map(([r]) => ({ depth: 2, slug: areaId(r), text: r ?? '특별 상점' }))}
 >
   <span hidden data-title-en="Merchants by Area"></span>
-  <p class="ko-only">지역마다 어느 상인이 무엇을 파는지 정리. 숫자는 기본 가격. %가 붙은 물건은 매일 들어오지 않고 그 확률로만 입고.</p>
-  <p class="en-only">What each merchant sells in every area. Numbers are base prices. Items with a % are not always in stock: they show up with that chance.</p>
+  <p class="ko-only">지역마다 어느 상인이 무엇을 파는지 정리. %가 붙은 물건은 매일 들어오지 않고 그 확률로만 입고. 지도의 노란 점에 마우스를 올리면 그 지역에서 살 수 있는 재료와 술이 보임.</p>
+  <p class="en-only">What each merchant sells in every area. Items with a % are not always in stock: they show up with that chance. Hover over a yellow spot on the map to see what you can buy there.</p>
+  <MerchantMap />
   <nav class="fav-jump" aria-label="지역 바로가기">{groups.map(([r]) => <a href={'#' + areaId(r)}>{r ?? '특별 상점'}</a>)}</nav>
 
   {groups.map(([r, list]) => (
@@ -40,7 +42,7 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
                     {ingIcon(i.n) ? <img src={ingIcon(i.n)!} alt="" loading="lazy" width="48" height="48" /> : i.n.slice(0, 2)}
                   </span>
                   <span class="dname"><span data-en={ingEn(i.n)}>{i.n}</span></span>
-                  <small class="mer-price">{i.price}{(i as any).p && <b class="mer-p">{(i as any).p}%</b>}</small>
+                  {(i as any).p && <small class="mer-p" data-en={`${(i as any).p}% chance`}>{(i as any).p}% 확률</small>}
                 </span>
               ))}
             </div>
@@ -50,7 +52,7 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
               {m.drink.map((d) => drinkOf(d.id) && (
                 <span class="mer-drink">
                   <DrinkTile drink={drinkOf(d.id)!} />
-                  {(d as any).p && <b class="mer-p">{(d as any).p}%</b>}
+                  {(d as any).p && <small class="mer-p" data-en={`${(d as any).p}% chance`}>{(d as any).p}% 확률</small>}
                 </span>
               ))}
             </div>
