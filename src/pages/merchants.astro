@@ -1,0 +1,66 @@
+---
+// 지역별 상인 판매 목록. 상인 데이터 참고: izakaya.cc (AnYiEE/touhou-mystia-izakaya-assistant)
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DrinkTile from '../components/DrinkTile.astro';
+import AdSlot from '../components/AdSlot.astro';
+import merchants from '../data/merchants.json';
+import { allDrinks, ingIcon, ingEn } from '../lib/match';
+import { regions } from '../lib/regions';
+
+type M = (typeof merchants)[number];
+const areaId = (r: string | null) => 'm-' + (regions.find((x) => x.name === r)?.slug ?? 'special');
+const groups = [...regions.map((x) => x.name), null]
+  .map((r) => [r, (merchants as M[]).filter((m) => m.region === r)] as const)
+  .filter(([, list]) => list.length > 0);
+const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
+---
+<StarlightPage
+  frontmatter={{
+    title: '지역별 상인 판매 목록',
+    description: '동방야작식당 지역별 상인이 파는 식재료와 술, 기본 가격, 가끔 들어오는 물건의 확률 정리.',
+  }}
+  headings={groups.map(([r]) => ({ depth: 2, slug: areaId(r), text: r ?? '특별 상점' }))}
+>
+  <span hidden data-title-en="Merchants by Area"></span>
+  <p class="ko-only">지역마다 어느 상인이 무엇을 파는지 정리. 숫자는 기본 가격. %가 붙은 물건은 매일 들어오지 않고 그 확률로만 입고.</p>
+  <p class="en-only">What each merchant sells in every area. Numbers are base prices. Items with a % are not always in stock: they show up with that chance.</p>
+  <nav class="fav-jump" aria-label="지역 바로가기">{groups.map(([r]) => <a href={'#' + areaId(r)}>{r ?? '특별 상점'}</a>)}</nav>
+
+  {groups.map(([r, list]) => (
+    <section class="mer-area">
+      <h2 id={areaId(r)}>{r ?? '특별 상점'}</h2>
+      {list.map((m) => (
+        <div class="mer">
+          <h3 class="mer-name"><span data-en={m.en}>{m.ko}</span></h3>
+          {m.ing.length > 0 && (
+            <div class="tiles mer-tiles">
+              {m.ing.map((i) => (
+                <span class="dtile md mer-item" aria-label={i.n}>
+                  <span class="dicon" aria-hidden="true">
+                    {ingIcon(i.n) ? <img src={ingIcon(i.n)!} alt="" loading="lazy" width="48" height="48" /> : i.n.slice(0, 2)}
+                  </span>
+                  <span class="dname"><span data-en={ingEn(i.n)}>{i.n}</span></span>
+                  <small class="mer-price">{i.price}{(i as any).p && <b class="mer-p">{(i as any).p}%</b>}</small>
+                </span>
+              ))}
+            </div>
+          )}
+          {m.drink.length > 0 && (
+            <div class="tiles drk-tiles mer-tiles">
+              {m.drink.map((d) => drinkOf(d.id) && (
+                <span class="mer-drink">
+                  <DrinkTile drink={drinkOf(d.id)!} />
+                  {(d as any).p && <b class="mer-p">{(d as any).p}%</b>}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <p class="hint ko-only">상인 데이터 참고: <a href="https://izakaya.cc" rel="noopener">izakaya.cc</a>. 틀린 곳은 알려주면 수정.</p>
+  <p class="hint en-only">Merchant data based on <a href="https://izakaya.cc" rel="noopener">izakaya.cc</a>. Let me know if anything is wrong.</p>
+  <AdSlot />
+</StarlightPage>
