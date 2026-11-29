@@ -1,0 +1,52 @@
+---
+// 상인 지도. 노란 점에 마우스 올리면 그 지역에서 살 수 있는 재료·술, 누르면 그 지역 상인 목록으로.
+import merchants from '../data/merchants.json';
+import { base, ingIcon, ingEn, allDrinks } from '../lib/match';
+import { regions } from '../lib/regions';
+const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
+---
+<div class="rmap mmap">
+  <img class="rmap-img" src={`${base}/map.webp`} alt="환상향 지도" width="1400" height="887" />
+  {regions.map(({ name: r, slug, x, y }) => {
+    const list = merchants.filter((m) => m.region === r);
+    if (!list.length) return null;
+    const ings = [...new Set(list.flatMap((m) => m.ing.map((i) => i.n)))];
+    const drinks = [...new Set(list.flatMap((m) => m.drink.map((d) => d.id)))];
+    const cls = ['spot', y < 40 ? 'below' : '', x > 75 ? 'left' : x < 22 ? 'right' : ''].join(' ');
+    return (
+      <a class={cls} style={`left:${x}%;top:${y}%`} href={`#m-${slug}`} aria-label={r}>
+        <span class="spot-ring"></span>
+        <span class="spot-tip" aria-hidden="true">
+          <b>{r} <span data-en={`${list.length} merchants`}>상인 {list.length}명</span></b>
+          {ings.length > 0 && (
+            <span class="pin-faces mer-faces">
+              {ings.map((n) => (
+                <span class="face">
+                  {ingIcon(n) ? <img src={ingIcon(n)!} alt="" width="30" height="30" loading="lazy" /> : <i></i>}
+                  <small data-en={ingEn(n)}>{n}</small>
+                </span>
+              ))}
+            </span>
+          )}
+          {drinks.length > 0 && (
+            <>
+              <em>술</em>
+              <span class="pin-faces sp mer-faces">
+                {drinks.map((id) => {
+                  const d = drinkOf(id);
+                  return d && (
+                    <span class="face">
+                      <img src={`${base}/icons/drink-${d.id}.webp`} alt="" width="26" height="26" loading="lazy" />
+                      <small data-en={d.en}>{d.ko}</small>
+                    </span>
+                  );
+                })}
+              </span>
+            </>
+          )}
+          <small class="spot-go">누르면 이 지역 상인 목록으로</small>
+        </span>
+      </a>
+    );
+  })}
+</div>
