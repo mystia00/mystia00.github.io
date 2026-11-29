@@ -2,10 +2,11 @@
 // 지역별 상인 판매 목록. 상인 데이터 참고: izakaya.cc (AnYiEE/touhou-mystia-izakaya-assistant)
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import DrinkTile from '../components/DrinkTile.astro';
+import DishTile from '../components/DishTile.astro';
 import AdSlot from '../components/AdSlot.astro';
 import MerchantMap from '../components/MerchantMap.astro';
 import merchants from '../data/merchants.json';
-import { allDrinks, ingIcon, ingEn } from '../lib/match';
+import { allDrinks, allDishes, ingIcon, ingEn } from '../lib/match';
 import { regions } from '../lib/regions';
 
 type M = (typeof merchants)[number];
@@ -14,6 +15,7 @@ const groups = [...regions.map((x) => x.name), null]
   .map((r) => [r, (merchants as M[]).filter((m) => m.region === r)] as const)
   .filter(([, list]) => list.length > 0);
 const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
+const dishOf = (id: string) => allDishes.find((d) => d.id === id);
 ---
 <StarlightPage
   frontmatter={{
@@ -53,6 +55,16 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
                 <span class="mer-drink">
                   <DrinkTile drink={drinkOf(d.id)!} />
                   {(d as any).p && <small class="mer-p" data-en={`${(d as any).p}% chance`}>{(d as any).p}% 확률</small>}
+                </span>
+              ))}
+            </div>
+          )}
+          {((m as any).dish ?? []).length > 0 && (
+            <div class="tiles mer-tiles">
+              {(m as any).dish.map((d: { id: string; p?: number }) => dishOf(d.id) && (
+                <span class="mer-drink">
+                  <DishTile dish={dishOf(d.id)!} />
+                  {d.p && <small class="mer-p" data-en={`${d.p}% chance`}>{d.p}% 확률</small>}
                 </span>
               ))}
             </div>
