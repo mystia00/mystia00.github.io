@@ -36,6 +36,7 @@ const dishOf = (id: string) => allDishes.find((d) => d.id === id);
       {list.map((m) => (
         <div class="mer">
           <h3 class="mer-name"><span data-en={m.en}>{m.ko}</span></h3>
+          {(m as any).note && <p class="mer-note" data-en={(m as any).noteEn}>{(m as any).note}</p>}
           {m.ing.length > 0 && (
             <div class="tiles mer-tiles">
               {m.ing.map((i) => (
