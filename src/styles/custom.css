@@ -338,6 +338,9 @@ a.fav-name:hover b { text-decoration: underline; }
 .sl-markdown-content .mer-item > *, .sl-markdown-content .mer-drink > *, .sl-markdown-content .mer-tiles > * { margin-top: 0; }
 .mer-item { cursor: default; }
 .mer-price { display: block; font-size: .72rem; color: var(--sl-color-gray-3); text-align: center; }
-.mer-p { margin-left: .25rem; font-size: .72rem; font-weight: 600; color: var(--sl-color-accent-high); }
+.mer-p { display: block; text-align: center; font-size: .7rem; font-weight: 600; color: var(--sl-color-accent-high); }
 .mer-drink { display: inline-flex; flex-direction: column; align-items: center; }
 .mer-drink .mer-p { margin-left: 0; }
+.mmap { margin-bottom: 1rem; }
+.mmap .mer-faces { flex-wrap: wrap; }
+.mmap .mer-faces .face small { max-width: 4.6em; white-space: normal; line-height: 1.15; text-align: center; }
