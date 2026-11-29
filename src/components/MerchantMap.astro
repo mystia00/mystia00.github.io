@@ -1,7 +1,7 @@
 ---
 // 상인 지도. 노란 점에 마우스 올리면 그 지역에서 살 수 있는 재료·술, 누르면 그 지역 상인 목록으로.
 import merchants from '../data/merchants.json';
-import { base, ingIcon, ingEn, allDrinks } from '../lib/match';
+import { base, ingIcon, ingEn, allDrinks, allDishes, dishIcon } from '../lib/match';
 import { regions } from '../lib/regions';
 const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
 ---
@@ -12,6 +12,7 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
     if (!list.length) return null;
     const ings = [...new Set(list.flatMap((m) => m.ing.map((i) => i.n)))];
     const drinks = [...new Set(list.flatMap((m) => m.drink.map((d) => d.id)))];
+    const dishes = [...new Set(list.flatMap((m) => ((m as any).dish ?? []).map((d: { id: string }) => d.id)))].map((id) => allDishes.find((x) => x.id === id)).filter(Boolean) as typeof allDishes;
     const cls = ['spot', y < 40 ? 'below' : '', x > 75 ? 'left' : x < 22 ? 'right' : ''].join(' ');
     return (
       <a class={cls} style={`left:${x}%;top:${y}%`} href={`#m-${slug}`} aria-label={r}>
@@ -41,6 +42,19 @@ const drinkOf = (id: string) => allDrinks.find((d) => d.id === id);
                     </span>
                   );
                 })}
+              </span>
+            </>
+          )}
+          {dishes.length > 0 && (
+            <>
+              <em>요리</em>
+              <span class="pin-faces sp mer-faces">
+                {dishes.map((d) => (
+                  <span class="face">
+                    {dishIcon(d) ? <img src={dishIcon(d)!} alt="" width="26" height="26" loading="lazy" /> : <i></i>}
+                    <small data-en={d.en}>{d.ko}</small>
+                  </span>
+                ))}
               </span>
             </>
           )}
