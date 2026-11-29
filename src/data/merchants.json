@@ -24,5 +24,5 @@
 {"id":"Merchant_LunarCapital_MoonRabbit","ko":"달토끼","en":"Moon Rabbit","region":"달의 도시","ing":[{"n":"팥","price":18},{"n":"복숭아","price":10},{"n":"대나무","price":15},{"n":"벽려","price":21,"p":75},{"n":"흰목이버섯","price":14,"p":75}],"drink":[{"id":"mojito-sphere"},{"id":"space-beer"},{"id":"satellite-ice-coffee"}]},
 {"id":"Merchant_Makai_Clown","ko":"광대","en":"Joker","region":"마계","ing":[{"n":"계란","price":4},{"n":"고추","price":2},{"n":"크림","price":9},{"n":"코코아","price":22,"p":75},{"n":"브로콜리","price":18,"p":75}],"drink":[{"id":"daughter-of-the-sea"},{"id":"makai-coffee"}]},
 {"id":"DLC5_Makai_Merchant_Ellen_MagicShop","ko":"후와후와 엘렌","en":"Ellen's Magic Shop","region":"마계","ing":[{"n":"코코아","price":22},{"n":"브로콜리","price":18}],"drink":[{"id":"daughter-of-the-sea"},{"id":"makai-coffee"},{"id":"mojito-sphere"},{"id":"space-beer"},{"id":"satellite-ice-coffee"}]},
-{"id":"SpecialGuestShop_Tewi","ko":"“강매” 상점","en":"“Hard Sell” Shop","region":null,"ing":[{"n":"와규 소고기","price":40},{"n":"우담바라","price":70},{"price":15}],"drink":[]}
+{"id":"SpecialGuestShop_Tewi","ko":"“강매” 상점","en":"“Hard Sell” Shop","region":null,"ing":[{"n":"와규 소고기","price":40},{"n":"송로버섯","price":50},{"n":"특상급 참치","price":34},{"n":"복어","price":42},{"n":"우담바라","price":70},{"n":"월광초","price":70}],"drink":[]}
 ]
