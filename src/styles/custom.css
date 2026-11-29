@@ -344,3 +344,4 @@ a.fav-name:hover b { text-decoration: underline; }
 .mmap { margin-bottom: 1rem; }
 .mmap .mer-faces { flex-wrap: wrap; }
 .mmap .mer-faces .face small { max-width: 4.6em; white-space: normal; line-height: 1.15; text-align: center; }
+.sl-markdown-content .mer-note { margin: -.2rem 0 .5rem; font-size: .8rem; color: var(--sl-color-gray-3); }
