@@ -71,6 +71,7 @@ export default defineConfig({
           items: [
             { label: '영업 기본기', slug: 'guide/beginner' },
             { label: '가성비 요리 모음', slug: 'guide/value-dishes' },
+            { label: '자주 동나는 재료', slug: 'guide/scarce-ingredients' },
             { label: 'DLC 정리', slug: 'dlc' },
           ],
         },
