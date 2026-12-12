@@ -11,6 +11,8 @@ description: 동방야작식당 희귀 손님 맞춤 요리를 계속 만들다 
 
 어떻게 골랐냐면, 이 사이트의 [손님별 추천 요리](/)(손님마다 상위 6개)에 각 재료가 몇 번 들어가는지 세고, 그 재료를 어디서 하루에 몇 개씩 파는지를 [지역별 상인](/merchants/) 데이터에서 붙였음. 많이 쓰는데 파는 곳이 적은 게 제일 위험한 재료임.
 
+> **DLC5까지 할 생각이면:** 달의 도시까지 가면 재료 3개를 골라 무한으로 쓸 수 있게 됨. 흑돼지 고기, 월광초, 송로버섯처럼 구하기 힘든 재료도 그때 무한으로 돌리면 되니까 지금 무리해서 쌓아둘 필요는 없음. 아래 정리는 그 전까지 버티는 용도.
+
 ## 1순위: 보이면 무조건 사기
 
 ### 흑돼지 고기
@@ -103,6 +105,8 @@ description: 동방야작식당 희귀 손님 맞춤 요리를 계속 만들다 
 If you keep cooking each rare customer's favorite dishes, some ingredients always run out first. Money comes in on its own once you're running the izakaya, so don't worry about cost. Just buy these whenever you see them.
 
 How I picked them: I counted how often each ingredient shows up in the [Best Dishes per Guest](/) list (top 6 dishes per customer), then added where you can buy it and how many per day from the [Merchants by Area](/merchants/) data. Ingredients that many customers need but few shops sell are the risky ones.
+
+> **If you're going to play through DLC5:** once you reach the Lunar Capital you can pick 3 ingredients to have in unlimited supply. Hard-to-get ones like Iberico Pork, Lunar Herb and Truffle can go there, so there's no need to hoard them now. This list is for getting by until then.
 
 ## Top priority: buy on sight
 
